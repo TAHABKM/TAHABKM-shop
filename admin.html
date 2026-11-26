@@ -1,0 +1,464 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدیریت TAHABKM</title><style id="tahabkm-main-style">
+*{box-sizing:border-box}body{margin:0;background:var(--bg,#0d1112);color:var(--text,#eef2f2);font-family:Tahoma,Arial,sans-serif;line-height:1.8}a{text-decoration:none;color:inherit}.top{height:74px;display:flex;align-items:center;gap:28px;padding:0 7%;border-bottom:1px solid var(--border,#202829);background:var(--bg,#0d1112);position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:21px;letter-spacing:1px}.brand span{color:var(--accent,#55cfc3)}nav{display:flex;gap:22px;flex:1}nav a{color:var(--muted,#aeb9b9);font-size:14px}nav a:hover{color:var(--accent,#69d7cc)}.admin{border:1px solid var(--border,#2b3b3b);border-radius:10px;padding:7px 13px;color:#c8d1d1;font-size:13px}.hero{max-width:1120px;margin:0 auto;padding:90px 6%;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}.tag{color:var(--accent,#61cfc5);font-size:13px;font-weight:bold;letter-spacing:2px}h1{font-size:58px;line-height:1.15;margin:10px 0}h2{font-size:30px;margin:0}.hero p,.aparat p{color:var(--muted,#aeb8b8);max-width:600px}.btn{display:inline-block;background:var(--accent,#55cfc3);color:#07100f;font-weight:bold;padding:10px 18px;border-radius:11px;margin-top:15px}.hero-card{min-height:230px;border:1px solid var(--border,#253131);border-radius:24px;background:var(--card,#12191a);padding:30px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 50px #0005}.hero-card small{color:var(--muted,#879494);margin-top:5px}.hero-img{width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-bottom:18px;display:none}.dot{width:12px;height:12px;border-radius:50%;background:var(--accent,#55cfc3);margin-bottom:35px;box-shadow:0 0 18px #55cfc355}section{max-width:1120px;margin:0 auto;padding:55px 6%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.section-head span{color:#617070;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card,#12191a);border:1px solid var(--border,#253131);border-radius:17px;padding:20px}.card h3{margin:0 0 7px}.muted{color:var(--muted,#879494);font-size:13px}.pill{display:inline-block;margin-top:12px;border:1px solid #294846;color:var(--accent,#6dd5cb);border-radius:999px;padding:2px 9px;font-size:12px}.price{font-size:21px;font-weight:bold;margin-top:10px}.product-img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:12px}.aparat{margin-top:30px;border:1px solid var(--border,#253131);border-radius:22px;background:var(--card,#12191a);display:flex;justify-content:space-between;align-items:center;gap:20px}.aparat .btn{white-space:nowrap}footer{text-align:center;color:var(--muted,#697575);border-top:1px solid var(--border,#202829);padding:25px;font-size:12px}@media(max-width:760px){.top{padding:0 4%;gap:12px}.top nav{display:none}.admin{margin-right:auto}.hero{grid-template-columns:1fr;padding-top:55px}h1{font-size:43px}.grid{grid-template-columns:1fr}.aparat{display:block}.aparat .btn{margin-bottom:5px}}
+/* admin */
+.admin-main{max-width:1100px;margin:auto;padding:35px 5%}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.admin-box{background:#12191a;border:1px solid #283535;border-radius:16px;padding:20px;margin:14px 0}.admin-box h2{font-size:22px}.field{margin:10px 0}.field label{display:block;color:#9eaaaa;font-size:13px;margin-bottom:4px}.field input,.field textarea,.field select{width:100%;padding:10px;border-radius:9px;border:1px solid #2a3737;background:#0e1314;color:#edf2f2;font:inherit}.field textarea{min-height:80px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save{background:#55cfc3;color:#07100f;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.danger{background:#522c2c;color:#ffdede;border:0;border-radius:9px;padding:8px 12px;cursor:pointer}.preview{border:1px solid #294846;color:#69d7cc;padding:8px 12px;border-radius:9px}.image-preview{max-width:180px;max-height:120px;border-radius:10px;margin-top:8px;display:none}.notice{color:#71d9cf;margin:8px 0;display:none}@media(max-width:760px){.admin-grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+/* security/login */
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;background:var(--bg,#0d1112)}
+.login-card{width:min(430px,100%);background:#12191a;border:1px solid #283535;border-radius:18px;padding:28px;box-shadow:0 18px 50px #0005}
+.login-card h1{font-size:30px;margin:15px 0 5px}
+.login-btn{width:100%;margin-top:8px}
+.login-error{display:none;color:#ffb5b5;margin-top:10px;font-size:13px}
+.security-box{border-color:#294846}
+.logout{background:transparent;color:#c8d1d1;border:1px solid #2b3b3b;border-radius:9px;padding:7px 12px;cursor:pointer;font:inherit}
+
+.top-actions{display:flex;align-items:center;gap:10px}
+.section-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary{background:transparent;color:#cbd5d5;border:1px solid #344343;border-radius:9px;padding:9px 13px;cursor:pointer;font:inherit}
+.admin-item{border:1px solid #293737;border-radius:14px;padding:16px;margin:12px 0;background:#0f1516}
+.upload-field{display:flex;flex-direction:column;gap:8px}
+.upload-field input[type=file]{display:none}
+.upload-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px dashed #3b5d5a;border-radius:10px;padding:12px;cursor:pointer;color:#d7eeee;background:#111a1b}
+.image-preview{display:none;max-width:220px;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid #304040}
+.layout-editor{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.layout-row{display:flex;align-items:center;gap:12px;background:#101819;border:1px solid #2b3b3b;border-radius:11px;padding:12px;cursor:grab;user-select:none}
+.layout-row:active{cursor:grabbing}
+.layout-row.dragging{opacity:.45}
+.drag{font-size:20px;color:#7b8d8d}
+.move-buttons{margin-right:auto;display:flex;gap:5px}
+.move-buttons button{background:#182223;color:#d5e2e2;border:1px solid #334545;border-radius:7px;min-width:32px;height:30px;cursor:pointer}
+.layout-link{display:inline-flex;text-decoration:none}
+
+.position-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:10px 0;background:#0d1415;border:1px solid #293939;border-radius:10px}
+.position-tools label{font-size:13px;color:#aebcbc}
+.position-tools select,.position-tools input[type=range]{accent-color:#55cfc3}
+.position-tools select{background:#121a1b;color:#e8f0f0;border:1px solid #334646;border-radius:7px;padding:6px}
+
+.image-gallery{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.image-thumb{position:relative;width:150px;height:110px}
+.image-thumb .image-preview{display:block;width:150px;height:110px;object-fit:cover}
+.image-thumb button{position:absolute;top:5px;left:5px;width:26px;height:26px;border:0;border-radius:50%;background:#101819;color:#fff;cursor:pointer;font-size:18px;line-height:20px}
+.upload-btn{width:max-content;max-width:100%}
+
+.section-delete{
+  position:absolute;
+  top:8px;
+  left:8px;
+  z-index:20;
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:#d32f2f;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+  line-height:30px;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+.section-delete:hover{filter:brightness(.9);transform:scale(1.05)}
+.custom-card,.repeat-card,.admin-section,.builder-item{position:relative}
+.section-toggle{
+  margin-right:auto;
+  background:#522c2c;color:#ffdede;border:0;border-radius:9px;
+  padding:8px 12px;cursor:pointer;font:inherit
+}
+.section-toggle.add{background:#1d4d49;color:#d9fffb}
+.section-head-admin{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-head-admin h2{margin:0}
+
+
+
+/* ===== TAHABKM V7 - Responsive for PC / Tablet / Mobile ===== */
+html{overflow-x:hidden}
+body{min-width:0!important;overflow-x:hidden}
+img,video,iframe{max-width:100%;height:auto}
+button,input,textarea,select{font:inherit;max-width:100%;box-sizing:border-box}
+*{box-sizing:border-box}
+
+@media (max-width: 1024px){
+  .hero{grid-template-columns:1fr!important}
+  .hero>*{min-width:0!important}
+  .grid,.cards,.items,.news-grid,.server-grid,.shop-grid,.service-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .container,.wrap,.section-inner{
+    max-width:100%!important;
+  }
+}
+
+@media (max-width: 700px){
+  body{font-size:15px}
+  .top{
+    height:auto!important;
+    min-height:64px;
+    padding:10px 4%!important;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  nav{
+    order:3;
+    width:100%!important;
+    flex:0 0 100%!important;
+    justify-content:flex-start!important;
+    overflow-x:auto;
+    white-space:nowrap;
+    padding-bottom:4px;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap}
+
+  .hero{
+    width:100%!important;
+    padding:38px 5%!important;
+    grid-template-columns:1fr!important;
+    gap:22px!important;
+  }
+  h1{font-size:clamp(32px,9vw,48px)!important;line-height:1.15}
+  h2{font-size:clamp(24px,7vw,32px)!important}
+
+  main,section,.section,.content-section,.aparat,.news,.servers,.shop,.services{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  .container,.wrap,.section-inner{
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:5%!important;
+    padding-right:5%!important;
+  }
+
+  .grid,.cards,.items,.news-grid,.server-grid,.shop-grid,.service-grid{
+    grid-template-columns:1fr!important;
+  }
+  .hero .btn,.btn{
+    max-width:100%;
+  }
+
+  .tahabkm-custom-section{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+
+  table{display:block;max-width:100%;overflow-x:auto}
+  textarea,input,select{width:100%;min-width:0}
+
+  /* Long Persian/Latin text and URLs */
+  h1,h2,h3,h4,p,a,span,div{
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  /* Admin */
+  .admin-main,.admin-container{
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:4%!important;
+    padding-right:4%!important;
+  }
+  .admin-main .card,.admin-main .panel,.admin-main .section-card{
+    width:100%!important;
+    min-width:0!important;
+  }
+  .field{width:100%!important}
+
+  /* Layout editor controls */
+  #layoutEditBar{
+    left:4%!important;
+    right:4%!important;
+    bottom:10px!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+}
+
+@media (max-width: 420px){
+  .top{padding-left:3%!important;padding-right:3%!important}
+  .brand{font-size:17px!important}
+  nav{gap:12px!important}
+  .hero{padding-left:4%!important;padding-right:4%!important}
+  .hero-card{width:100%!important;min-width:0!important}
+  .container,.wrap,.section-inner{
+    padding-left:4%!important;
+    padding-right:4%!important;
+  }
+}
+
+</style>
+</head><body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand">TAHA<span>BKM</span> / مدیریت</div>
+    <h1>ورود به پنل مدیریت</h1>
+    <p class="muted">برای ورود، رمز مدیریت را وارد کنید.</p>
+    <div class="field"><label>رمز مدیریت</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="رمز را وارد کنید"></div>
+    <button class="save login-btn" onclick="login()">ورود به پنل</button>
+    <div id="loginError" class="login-error">رمز اشتباه است.</div>
+  </div>
+</div>
+
+<div id="adminApp" style="display:none">
+<header class="top"><div class="brand">TAHA<span>BKM</span> / مدیریت</div>
+<div class="top-actions"><a class="preview" href="index.html" onclick="location.href='index.html';return false;">مشاهده سایت</a><button class="logout" onclick="logout()">خروج</button></div></header>
+
+<main class="admin-main">
+<h1>پنل مدیریت TAHABKM</h1>
+<p class="muted">هر بخش ذخیره و بازنشانی جداگانه دارد. برای جابه‌جایی عناصر سایت هم از «ویرایش چیدمان» استفاده کن.</p>
+
+<div id="notice" class="notice">ذخیره شد ✓</div>
+
+<section class="admin-box security-box" data-section="security">
+<h2>🔐 امنیت پنل مدیریت</h2>
+<p class="muted">رمز ورود در مرورگر به‌صورت هش‌شده ذخیره می‌شود.</p>
+<div class="admin-grid">
+<div class="field"><label>رمز فعلی</label><input id="oldPassword" type="password" autocomplete="current-password"></div>
+<div class="field"><label>رمز جدید</label><input id="newPassword" type="password" autocomplete="new-password" minlength="4"></div>
+<div class="field"><label>تکرار رمز جدید</label><input id="newPassword2" type="password" autocomplete="new-password" minlength="4"></div>
+</div>
+<div class="section-actions"><button class="save" onclick="changePassword()">ذخیره رمز</button><button class="secondary" onclick="resetSecurity()">بازنشانی این بخش</button></div>
+<div id="securityNotice" class="notice"></div>
+</section>
+
+<section class="admin-box" data-section="theme">
+<h2>🎨 ظاهر سایت</h2><div class="admin-grid">
+<div class="field"><label>رنگ پس‌زمینه</label><input type="color" id="bg"></div>
+<div class="field"><label>رنگ کارت‌ها</label><input type="color" id="card"></div>
+<div class="field"><label>رنگ متن</label><input type="color" id="text"></div>
+<div class="field"><label>رنگ متن کم‌رنگ</label><input type="color" id="muted"></div>
+<div class="field"><label>رنگ اصلی</label><input type="color" id="accent"></div>
+<div class="field"><label>رنگ حاشیه‌ها</label><input type="color" id="border"></div>
+</div><div class="section-actions"><button class="save" onclick="saveTheme()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetTheme()">↩ بازنشانی این بخش</button></div></section>
+
+<section class="admin-box" data-section="hero"><div class="section-head-admin"><h2>🏠 صفحه اصلی</h2><button class="section-toggle" id="toggle-hero" onclick="toggleSection('hero')"></button></div><div class="position-tools" data-pos="hero"><label>جایگاه افقی</label><select id="heroAlign"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select><label>عرض</label><input id="heroWidth" type="range" min="40" max="100" value="100"></div><div id="hero"></div>
+<div class="section-actions"><button class="save" onclick="saveHero()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetHero()">↩ بازنشانی این بخش</button></div></section>
+
+<section class="admin-box" data-section="news"><div class="section-head-admin"><h2>📢 اطلاعیه‌ها</h2><button class="section-toggle" id="toggle-news" onclick="toggleSection('news')"></button></div><div class="position-tools"><label>جایگاه</label><select id="newsAlign"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select><label>عرض</label><input id="newsWidth" type="range" min="40" max="100" value="100"></div><div id="news"></div>
+<div class="section-actions"><button class="save" onclick="saveNews()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetNews()">↩ بازنشانی این بخش</button><button class="save" onclick="addNews()">+ افزودن اطلاعیه</button></div></section>
+
+<section class="admin-box" data-section="servers"><div class="section-head-admin"><h2>🎮 سرورها</h2><button class="section-toggle" id="toggle-servers" onclick="toggleSection('servers')"></button></div><div class="position-tools"><label>جایگاه</label><select id="serversAlign"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select><label>عرض</label><input id="serversWidth" type="range" min="40" max="100" value="100"></div><div id="servers"></div>
+<div class="section-actions"><button class="save" onclick="saveServers()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetServers()">↩ بازنشانی این بخش</button><button class="save" onclick="addServer()">+ افزودن سرور</button></div></section>
+
+<section class="admin-box" data-section="shop"><div class="section-head-admin"><h2>🛒 فروشگاه</h2><button class="section-toggle" id="toggle-shop" onclick="toggleSection('shop')"></button></div><div class="position-tools"><label>جایگاه</label><select id="shopAlign"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select><label>عرض</label><input id="shopWidth" type="range" min="40" max="100" value="100"></div><div id="shop"></div>
+<div class="section-actions"><button class="save" onclick="saveShop()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetShop()">↩ بازنشانی این بخش</button><button class="save" onclick="addShop()">+ افزودن محصول</button></div></section>
+
+<section class="admin-box" data-section="services"><div class="section-head-admin"><h2>🛠️ خدمات</h2><button class="section-toggle" id="toggle-services" onclick="toggleSection('services')"></button></div><div class="position-tools"><label>جایگاه</label><select id="servicesAlign"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select><label>عرض</label><input id="servicesWidth" type="range" min="40" max="100" value="100"></div><p class="muted">برای هر خدمت عنوان، توضیحات و عکس انتخاب کن.</p><div id="services"></div>
+<div class="section-actions"><button class="save" onclick="saveServices()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetServices()">↩ بازنشانی این بخش</button><button class="save" onclick="addService()">+ افزودن خدمت</button></div></section>
+
+<section class="admin-box" data-section="custom"><div class="section-head-admin"><h2>✍️ بخش دلخواه</h2><button class="section-toggle" id="toggle-custom" onclick="toggleSection('custom')"></button></div>
+<p class="muted">هر چیزی که خواستی به سایت اضافه کن: عنوان، متن، عکس و دکمه.</p>
+<div id="customBlocks"></div>
+<div class="section-actions"><button class="save" onclick="saveCustom()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetCustom()">↩ بازنشانی این بخش</button><button class="save" onclick="addCustom()">+ افزودن بخش جدید</button></div></section>
+
+<section class="admin-box" data-section="general"><div class="section-head-admin"><h2>📺 آپارات، بله و فوتر</h2><button class="section-toggle" id="toggle-bale" onclick="toggleSection('bale')"></button><button class="section-toggle" id="toggle-general" onclick="toggleSection('general')"></button></div><div id="general"></div>
+<div class="section-actions"><button class="save" onclick="saveGeneral()">💾 ذخیره این بخش</button><button class="secondary" onclick="resetGeneral()">↩ بازنشانی این بخش</button></div></section>
+
+<section class="admin-box" data-section="positions">
+<h2>📐 جایگاه دقیق</h2>
+<p class="muted">برای هر بخش می‌توانی مشخص کنی محتوا راست، وسط یا چپ باشد و عرض آن را هم تنظیم کنی.</p>
+<div class="section-actions"><button class="save" onclick="savePositions()">💾 ذخیره جایگاه‌ها</button><button class="secondary" onclick="resetPositions()">↩ بازنشانی جایگاه‌ها</button></div>
+</section>
+
+<section class="admin-box" data-section="layout">
+<h2>↔️ تنظیم جایگاه عناصر</h2>
+<p class="muted">اینجا ترتیب و جایگاه بخش‌های اصلی سایت را با کشیدن و رها کردن تغییر بده.</p>
+<div id="layoutEditor" class="layout-editor"></div>
+<div class="section-actions"><button class="save" onclick="saveLayout()">💾 ذخیره چیدمان</button><button class="secondary" onclick="resetLayout()">↩ بازنشانی چیدمان</button></div>
+</section>
+
+<section class="admin-box">
+<h2>🖱️ جابه‌جایی مستقیم در سایت</h2>
+<p class="muted">با فعال‌کردن این گزینه، روی سایت می‌توانی عناصر قابل جابه‌جایی را با ماوس بگیری و حرکت بدهی.</p>
+<a class="save layout-link" href="index.html?editLayout=1" target="_blank">باز کردن سایت در حالت جابه‌جایی</a>
+</section>
+</main></div>
+
+<script>
+const KEY="tahabkm_data_v2", AUTH_KEY="tahabkm_admin_auth_v1", SESSION_KEY="tahabkm_admin_session_v1";
+const DEFAULT_PASSWORD_HASH="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+const D={theme:{bg:"#0d1112",card:"#12191a",text:"#eef2f2",muted:"#aeb9b9",accent:"#55cfc3",border:"#253131"},
+hero:{tag:"TAHABKM",title:"همه‌چیز، یک‌جا.",text:"اطلاعیه‌ها، سرورها، محصولات و جدیدترین فعالیت‌های TAHABKM.",button:"مشاهده آخرین خبرها",cardTitle:"سایت رسمی TAHABKM",cardText:"به‌روز و ساده، بدون شلوغی",image:""},
+newsTitle:"آخرین اطلاعیه‌ها",serversTitle:"سرورها",shopTitle:"فروشگاه",aparatTitle:"ویدیوهای TAHABKM",aparatText:"برای دیدن ویدیوها و فعالیت‌های جدید، وارد کانال آپارات شو.",aparatButton:"رفتن به آپارات",aparat:"https://www.aparat.com/",bale:{title:"آیدی بله TAHABKM",text:"برای سوال‌ها و درخواست‌ها می‌تونی از طریق بله پیام بدی.",username:"@TAHABKM",button:"پیام در بله",link:"https://ble.ir/TAHABKM"},footer:"© TAHABKM — ساخته‌شده با طراحی ساده و چشم‌نواز",
+news:[{title:"به سایت TAHABKM خوش اومدی!",text:"از اینجا می‌تونی آخرین اطلاعیه‌ها و خبرها رو دنبال کنی.",date:"امروز",image:""}],
+servers:[{title:"Server 01",text:"آدرس: play.example.ir",status:"آنلاین"}],
+shop:[{title:"محصول نمونه",text:"توضیحات محصول را از پنل مدیریت تغییر بده.",price:"100,000 تومان",image:""}],
+services:[{title:"خدمات نمونه",text:"توضیحات خدمات را از پنل مدیریت تغییر بده.",image:""}],
+layout:["hero","news","servers","shop","services","custom","general","bale"],customBlocks:[]};
+
+D.positions=D.positions||{hero:{align:"right",width:100},news:{align:"right",width:100},servers:{align:"right",width:100},shop:{align:"right",width:100},services:{align:"right",width:100},custom:{align:"right",width:100},general:{align:"right",width:100},bale:{align:"right",width:100}};
+let d=JSON.parse(localStorage.getItem(KEY)||"{}");
+d={...D,...d,theme:{...D.theme,...(d.theme||{})},hero:{...D.hero,...(d.hero||{})},bale:{...D.bale,...(d.bale||{})}};
+d.news=Array.isArray(d.news)?d.news:D.news; d.servers=Array.isArray(d.servers)?d.servers:D.servers; d.shop=Array.isArray(d.shop)?d.shop:D.shop; d.services=Array.isArray(d.services)?d.services:D.services;
+d.positions=d.positions||deep(D.positions);
+
+d.services=d.services||[];
+["hero"].forEach(k=>{d[k].image=Array.isArray(d[k].image)?d[k].image:(d[k].image?[d[k].image]:[])});
+["news","shop","services"].forEach(group=>{d[group]=d[group]||[];d[group].forEach(x=>{x.image=Array.isArray(x.image)?x.image:(x.image?[x.image]:[])})});
+
+d.customBlocks=d.customBlocks||[];
+d.layout=d.layout||D.layout.slice();
+
+function $(id){return document.getElementById(id)}
+function deep(o){return JSON.parse(JSON.stringify(o))}
+function field(label,id,value,type="text"){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" value="${String(value??"").replace(/"/g,"&quot;")}"></div>`}
+function imageField(label,id,value){
+const imgs=Array.isArray(value)?value:(value?[value]:[]);
+return `<div class="upload-field"><label>${label}</label>
+<label class="upload-btn">📷 انتخاب چند عکس<input id="${id}" type="file" accept="image/*" multiple onchange="readImages(this,'${id}Gallery')"></label>
+<div id="${id}Gallery" class="image-gallery">${imgs.map((src,i)=>`<div class="image-thumb"><img src="${src}" class="image-preview"><button type="button" onclick="removeImage('${id}',${i})">×</button></div>`).join("")}</div></div>`}
+function readImages(input,galleryId){
+const files=[...input.files];
+if(!files.length)return;
+const valid=files.filter(f=>f.size<=5*1024*1024);
+if(valid.length!==files.length){alert("هر عکس باید کمتر از 5 مگابایت باشد.");}
+const old=JSON.parse(input.dataset.values||"[]");
+let done=0;
+valid.forEach(f=>{const r=new FileReader();r.onload=()=>{old.push(r.result);done++;if(done===valid.length){input.dataset.values=JSON.stringify(old);renderGallery(galleryId,old)}};r.readAsDataURL(f)});
+input.value="";
+}
+function renderGallery(galleryId,imgs){const box=$(galleryId);box.innerHTML=imgs.map((src,i)=>`<div class="image-thumb"><img src="${src}" class="image-preview"><button type="button" onclick="removeGalleryImage('${galleryId}',${i})">×</button></div>`).join("")}
+function removeGalleryImage(galleryId,i){const box=$(galleryId);const input=box.closest(".upload-field").querySelector('input[type=file]');const imgs=JSON.parse(input.dataset.values||"[]");imgs.splice(i,1);input.dataset.values=JSON.stringify(imgs);renderGallery(galleryId,imgs)}
+function removeImage(id,i){const input=$(id);const imgs=JSON.parse(input.dataset.values||"[]");imgs.splice(i,1);input.dataset.values=JSON.stringify(imgs);renderGallery(id+"Gallery",imgs)}
+function imageVal(id,old){const input=$(id);if(input.dataset.values!==undefined)return JSON.parse(input.dataset.values||"[]");return Array.isArray(old)?old:(old?[old]:[])}
+function val(id){return $(id).value}
+function persist(){localStorage.setItem(KEY,JSON.stringify(d))}
+function flash(msg){$("notice").textContent=msg;$("notice").style.display="block";setTimeout(()=>$("notice").style.display="none",1800)}
+async function sha256(text){const data=new TextEncoder().encode(text);const hash=await crypto.subtle.digest("SHA-256",data);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function getAuthHash(){return localStorage.getItem(AUTH_KEY)||DEFAULT_PASSWORD_HASH}
+async function login(){const pass=$("loginPassword").value;if(!pass){$("loginError").textContent="رمز را وارد کنید.";$("loginError").style.display="block";return}if((await sha256(pass))!==getAuthHash()){$("loginError").textContent="رمز اشتباه است.";$("loginError").style.display="block";return}sessionStorage.setItem(SESSION_KEY,"1");showApp()}
+function showApp(){$("loginScreen").style.display="none";$("adminApp").style.display="block";render()}
+function logout(){sessionStorage.removeItem(SESSION_KEY);location.reload()}
+
+async function changePassword(){const oldP=$("oldPassword").value,newP=$("newPassword").value,newP2=$("newPassword2").value;$("securityNotice").style.display="block";if((await sha256(oldP))!==getAuthHash()){$("securityNotice").textContent="رمز فعلی اشتباه است.";return}if(newP.length<4){$("securityNotice").textContent="رمز جدید باید حداقل ۴ کاراکتر باشد.";return}if(newP!==newP2){$("securityNotice").textContent="تکرار رمز جدید یکسان نیست.";return}localStorage.setItem(AUTH_KEY,await sha256(newP));$("oldPassword").value=$("newPassword").value=$("newPassword2").value="";$("securityNotice").textContent="رمز مدیریت با موفقیت تغییر کرد ✓"}
+function resetSecurity(){$("oldPassword").value=$("newPassword").value=$("newPassword2").value="";$("securityNotice").style.display="none"}
+
+function render(){
+Object.keys(d.theme).forEach(k=>$(k).value=d.theme[k]);
+$("hero").innerHTML=`<div class="admin-grid">${field("برچسب","heroTag",d.hero.tag)}${field("عنوان اصلی","heroTitle",d.hero.title)}${field("متن اصلی","heroText",d.hero.text)}${field("متن دکمه","heroButton",d.hero.button)}${field("عنوان کارت","heroCardTitle",d.hero.cardTitle)}${field("متن کارت","heroCardText",d.hero.cardText)}${imageField("عکس کارت اصلی","heroImage",d.hero.image)}</div>`;
+$("news").innerHTML=d.news.map((x,i)=>`<div class="admin-item">${field("عنوان","nT"+i,x.title)}${field("متن","nX"+i,x.text)}${field("تاریخ","nD"+i,x.date)}${imageField("عکس","nI"+i,x.image)}<button class="danger" onclick="removeItem('news',${i})">حذف</button></div>`).join("");
+$("servers").innerHTML=d.servers.map((x,i)=>`<div class="admin-item">${field("نام","sT"+i,x.title)}${field("آدرس / توضیحات","sX"+i,x.text)}${field("وضعیت","sS"+i,x.status)}<button class="danger" onclick="removeItem('servers',${i})">حذف</button></div>`).join("");
+$("shop").innerHTML=d.shop.map((x,i)=>`<div class="admin-item">${field("نام محصول","pT"+i,x.title)}${field("توضیحات","pX"+i,x.text)}${field("قیمت","pP"+i,x.price)}${imageField("عکس محصول","pI"+i,x.image)}<button class="danger" onclick="removeItem('shop',${i})">حذف</button></div>`).join("");
+$("services").innerHTML=d.services.map((x,i)=>`<div class="admin-item">${field("نام خدمت","vT"+i,x.title)}${field("توضیحات","vX"+i,x.text)}${imageField("عکس خدمت","vI"+i,x.image)}<button class="danger" onclick="removeItem('services',${i})">حذف</button></div>`).join("");
+$("customBlocks").innerHTML=d.customBlocks.map((x,i)=>`<div class="admin-item">${field("عنوان","cT"+i,x.title)}${field("متن","cX"+i,x.text)}${field("متن دکمه (اختیاری)","cB"+i,x.button||"")}${field("لینک دکمه (اختیاری)","cL"+i,x.link||"")}${imageField("عکس","cI"+i,x.image)}<div class="position-tools"><label>جایگاه</label><select id="cA${i}"><option value="right" ${x.align==="right"?"selected":""}>راست</option><option value="center" ${x.align==="center"?"selected":""}>وسط</option><option value="left" ${x.align==="left"?"selected":""}>چپ</option></select><label>عرض</label><input id="cW${i}" type="range" min="40" max="100" value="${x.width||100}"></div><button class="danger" onclick="removeItem('customBlocks',${i})">حذف</button></div>`).join("");
+
+$("general").innerHTML=field("عنوان بخش آپارات","aT",d.aparatTitle)+field("متن آپارات","aX",d.aparatText)+field("متن دکمه","aB",d.aparatButton)+field("لینک آپارات","aL",d.aparat)+field("عنوان بله","bT",d.bale.title)+field("متن بله","bX",d.bale.text)+field("آیدی بله","bU",d.bale.username)+field("متن دکمه بله","bB",d.bale.button)+field("لینک بله","bL",d.bale.link)+field("متن فوتر","foot",d.footer);
+renderLayout();
+renderPositions();
+updateSectionToggleButtons();
+}
+function renderLayout(){
+const names={hero:"صفحه اصلی / Hero",news:"اطلاعیه‌ها",servers:"سرورها",shop:"فروشگاه",services:"خدمات",general:"آپارات و فوتر",custom:"بخش‌های دلخواه",bale:"بله"};
+$("layoutEditor").innerHTML=d.layout.map((key,i)=>`<div class="layout-row" draggable="true" data-key="${key}"><span class="drag">☷</span><span>${names[key]||key}</span><span class="move-buttons"><button onclick="moveLayout(${i},-1)">↑</button><button onclick="moveLayout(${i},1)">↓</button></span></div>`).join("");
+document.querySelectorAll(".layout-row").forEach(el=>{el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",el.dataset.key);el.classList.add("dragging")});el.addEventListener("dragend",()=>el.classList.remove("dragging"));el.addEventListener("dragover",e=>e.preventDefault());el.addEventListener("drop",e=>{e.preventDefault();const from=e.dataTransfer.getData("text/plain"),to=el.dataset.key;if(from===to)return;const a=d.layout.indexOf(from),b=d.layout.indexOf(to);d.layout.splice(a,1);d.layout.splice(b,0,from);renderLayout()})})
+}
+function moveLayout(i,dir){const j=i+dir;if(j<0||j>=d.layout.length)return;[d.layout[i],d.layout[j]]=[d.layout[j],d.layout[i]];renderLayout()}
+
+
+function renderPositions(){
+["hero","news","servers","shop","services","custom","general","bale"].forEach(k=>{
+  const p=d.positions[k]||D.positions[k];
+  const a=$(k+"Align"),w=$(k+"Width");
+  if(a)a.value=p.align;
+  if(w)w.value=p.width;
+});
+}
+function readPosition(k){
+  d.positions[k]=d.positions[k]||deep(D.positions[k]);
+  const a=$(k+"Align"),w=$(k+"Width");
+  if(a)d.positions[k].align=a.value;
+  if(w)d.positions[k].width=Number(w.value);
+}
+function savePositions(){
+  ["hero","news","servers","shop","services","custom","general","bale"].forEach(readPosition);
+  d.customBlocks.forEach((x,i)=>{x.align=$(("cA"+i)).value;x.width=Number($("cW"+i).value)});
+  persist();flash("جایگاه‌ها ذخیره شد ✓");
+}
+function resetPositions(){
+  d.positions=deep(D.positions);
+  d.customBlocks=d.customBlocks.map(x=>({...x,align:"right",width:100}));
+  persist();render();flash("جایگاه‌ها به حالت اولیه برگشت ✓");
+}
+function addCustom(){
+  d.customBlocks.push({title:"بخش جدید",text:"متن دلخواه خودت را اینجا بنویس.",button:"",link:"",image:"",align:"right",width:100});
+  if(!d.layout.includes("custom"))d.layout.splice(Math.max(0,d.layout.length-1),0,"custom");
+  persist();render();flash("بخش دلخواه اضافه شد ✓");
+}
+function saveCustom(){
+  d.customBlocks.forEach((x,i)=>{x.title=val("cT"+i);x.text=val("cX"+i);x.button=val("cB"+i);x.link=val("cL"+i);x.image=imageVal("cI"+i,x.image);x.align=val("cA"+i);x.width=Number(val("cW"+i))});
+  persist();flash("بخش‌های دلخواه ذخیره شد ✓");
+}
+function resetCustom(){d.customBlocks=[];d.layout=d.layout.filter(x=>x!=="custom");persist();render();flash("بخش‌های دلخواه پاک شد ✓")}
+
+function saveTheme(){Object.keys(d.theme).forEach(k=>d.theme[k]=val(k));persist();flash("ظاهر سایت ذخیره شد ✓")}
+function saveHero(){d.hero.tag=val("heroTag");d.hero.title=val("heroTitle");d.hero.text=val("heroText");d.hero.button=val("heroButton");d.hero.cardTitle=val("heroCardTitle");d.hero.cardText=val("heroCardText");d.hero.image=imageVal("heroImage",d.hero.image);persist();flash("صفحه اصلی ذخیره شد ✓")}
+function saveNews(){d.news.forEach((x,i)=>{x.title=val("nT"+i);x.text=val("nX"+i);x.date=val("nD"+i);x.image=imageVal("nI"+i,x.image)});persist();flash("اطلاعیه‌ها ذخیره شد ✓")}
+function saveServers(){d.servers.forEach((x,i)=>{x.title=val("sT"+i);x.text=val("sX"+i);x.status=val("sS"+i)});persist();flash("سرورها ذخیره شد ✓")}
+function saveShop(){d.shop.forEach((x,i)=>{x.title=val("pT"+i);x.text=val("pX"+i);x.price=val("pP"+i);x.image=imageVal("pI"+i,x.image)});persist();flash("فروشگاه ذخیره شد ✓")}
+function saveServices(){d.services.forEach((x,i)=>{x.title=val("vT"+i);x.text=val("vX"+i);x.image=imageVal("vI"+i,x.image)});persist();flash("خدمات ذخیره شد ✓")}
+function saveGeneral(){d.aparatTitle=val("aT");d.aparatText=val("aX");d.aparatButton=val("aB");d.aparat=val("aL");d.bale.title=val("bT");d.bale.text=val("bX");d.bale.username=val("bU");d.bale.button=val("bB");d.bale.link=val("bL");d.footer=val("foot");persist();flash("آپارات، بله و فوتر ذخیره شد ✓")}
+function saveLayout(){persist();flash("چیدمان ذخیره شد ✓")}
+
+
+function isSectionEnabled(key){return Array.isArray(d.layout)&&d.layout.includes(key)}
+function toggleSection(key){
+  d.layout=Array.isArray(d.layout)?d.layout:[];
+  const i=d.layout.indexOf(key);
+  if(i>=0){
+    d.layout.splice(i,1);
+    flash("این بخش از سایت حذف شد ✓");
+  }else{
+    const order=["hero","news","servers","shop","services","custom","general","bale"];
+    const next=order.find(k=>d.layout.includes(k));
+    if(next){d.layout.splice(d.layout.indexOf(next),0,key)}
+    else d.layout.push(key);
+    flash("این بخش دوباره به سایت اضافه شد ✓");
+  }
+  persist();render();
+}
+function updateSectionToggleButtons(){
+  ["hero","news","servers","shop","services","custom","general","bale"].forEach(k=>{
+    const b=$("toggle-"+k);
+    if(!b)return;
+    const on=isSectionEnabled(k);
+    b.textContent=on?"حذف از سایت":"افزودن به سایت";
+    b.classList.toggle("add",!on);
+  });
+}
+function resetTheme(){d.theme=deep(D.theme);persist();render();flash("ظاهر به تنظیمات اولیه برگشت ✓")}
+function resetHero(){d.hero=deep(D.hero);persist();render();flash("صفحه اصلی به تنظیمات اولیه برگشت ✓")}
+function resetNews(){d.news=deep(D.news);persist();render();flash("اطلاعیه‌ها به تنظیمات اولیه برگشت ✓")}
+function resetServers(){d.servers=deep(D.servers);persist();render();flash("سرورها به تنظیمات اولیه برگشت ✓")}
+function resetShop(){d.shop=deep(D.shop);persist();render();flash("فروشگاه به تنظیمات اولیه برگشت ✓")}
+function resetServices(){d.services=deep(D.services);persist();render();flash("خدمات به تنظیمات اولیه برگشت ✓")}
+function resetGeneral(){d.aparatTitle=D.aparatTitle;d.aparatText=D.aparatText;d.aparatButton=D.aparatButton;d.aparat=D.aparat;d.bale=deep(D.bale);d.footer=D.footer;persist();render();flash("آپارات و فوتر به تنظیمات اولیه برگشت ✓")}
+function resetLayout(){d.layout=deep(D.layout);if(d.customBlocks.length&&!d.layout.includes("custom"))d.layout.splice(Math.max(0,d.layout.length-1),0,"custom");persist();renderLayout();flash("چیدمان به حالت اولیه برگشت ✓")}
+
+function addNews(){d.news.push({title:"اطلاعیه جدید",text:"متن اطلاعیه",date:"جدید",image:""});persist();render();flash("اطلاعیه اضافه شد ✓")}
+function addServer(){d.servers.push({title:"Server جدید",text:"آدرس سرور",status:"آنلاین"});persist();render();flash("سرور اضافه شد ✓")}
+function addShop(){d.shop.push({title:"محصول جدید",text:"توضیحات محصول",price:"قیمت",image:""});persist();render();flash("محصول اضافه شد ✓")}
+function addService(){d.services.push({title:"خدمت جدید",text:"توضیحات خدمت",image:""});persist();render();flash("خدمت اضافه شد ✓")}
+function removeItem(name,i){if(confirm("این مورد حذف شود؟")){d[name].splice(i,1);persist();render()}}
+
+$("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+if(sessionStorage.getItem(SESSION_KEY)==="1")showApp();
+</script>
+
+</body></html>
+function deleteCustomBlock(i){
+  if(!confirm("این بخش حذف شود؟")) return;
+  d.customBlocks=d.customBlocks||[];
+  d.customBlocks.splice(i,1);
+  saveData();
+  renderAll();
+}
+
+document.addEventListener("click",function(e){
+  const b=e.target.closest("[data-delete-custom]");
+  if(!b)return;
+  const i=Number(b.getAttribute("data-delete-custom"));
+  deleteCustomBlock(i);
+});
